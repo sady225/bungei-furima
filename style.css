@@ -943,3 +943,9 @@ header {
         margin: 40px 0;
     }
 }
+
+/* 2026-12-12 当日案内：ページ内リンクで飛んだとき、見出しが上の固定ヘッダーに隠れないようにする */
+#event-day-guide { scroll-margin-top: 150px; }
+@media (max-width: 768px) {
+    #event-day-guide { scroll-margin-top: 200px; }
+}

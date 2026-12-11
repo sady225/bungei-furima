@@ -1167,3 +1167,16 @@ main { padding-bottom: 42px; }
   }
   .passport-result-actions { display: none !important; }
 }
+
+/* 2026-12-12 当日案内：見出しが案内スタッフの帯に隠れないようにし、時間のカード4枚を均等に並べる */
+#event-day-guide { scroll-margin-top: 110px; }
+#event-day-guide .level-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  #event-day-guide .level-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  #event-day-guide { scroll-margin-top: 150px; }
+}
+@media (max-width: 420px) {
+  #event-day-guide .level-list { grid-template-columns: 1fr; }
+}
