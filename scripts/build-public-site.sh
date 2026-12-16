@@ -7,7 +7,6 @@ cd "$repo_root"
 # GitHub Pagesへ渡すファイルは、ここで明示した公開用ファイルだけに限定する。
 rm -rf ./_site
 mkdir -p ./_site/ai-editor/assets/audio ./_site/photo/251213 ./_site/play
-mkdir -p ./_site/ai-editor/assets/audio ./_site/photo/251213 ./_site/play
 
 cp ./favicon.svg ./_site/
 
