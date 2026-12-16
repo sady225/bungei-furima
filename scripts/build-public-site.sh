@@ -7,6 +7,9 @@ cd "$repo_root"
 # GitHub Pagesへ渡すファイルは、ここで明示した公開用ファイルだけに限定する。
 rm -rf ./_site
 mkdir -p ./_site/ai-editor/assets/audio ./_site/photo/251213 ./_site/play
+mkdir -p ./_site/ai-editor/assets/audio ./_site/photo/251213 ./_site/play
+
+cp ./favicon.svg ./_site/
 
 cp ./index.html ./CNAME ./_site/
 cp ./ai-editor/index.html ./ai-editor/style.css ./ai-editor/app.js ./_site/ai-editor/
@@ -33,7 +36,7 @@ cp ./photo/251213/*.jpg ./_site/photo/251213/
 unexpected=0
 while IFS= read -r file; do
   case "$file" in
-    ./_site/index.html|./_site/CNAME|./_site/.nojekyll|\
+    ./_site/index.html|./_site/CNAME|./_site/.nojekyll|./_site/favicon.svg|\
     ./_site/ai-editor/index.html|./_site/ai-editor/style.css|./_site/ai-editor/app.js|\
     ./_site/play/index.html|./_site/play/style.css|./_site/play/app.js|\
     ./_site/ai-editor/assets/office-background.png|\
@@ -64,6 +67,7 @@ fi
 required=(
   ./_site/index.html
   ./_site/CNAME
+  ./_site/favicon.svg
   ./_site/.nojekyll
   ./_site/ai-editor/index.html
   ./_site/ai-editor/style.css
