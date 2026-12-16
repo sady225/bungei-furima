@@ -345,6 +345,103 @@
             animation: fadeInUp 1s ease-out;
         }
 
+        /* 2026-12-17: 参加者の立場別入口 */
+        .role-entry-section {
+            padding: 48px 0;
+            background: rgba(255, 255, 255, .88);
+        }
+
+        .role-entry-section__lead {
+            max-width: 760px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+
+        .role-entry-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .role-entry-card {
+            display: block;
+            padding: 20px;
+            border: 2px solid rgba(44, 62, 80, .14);
+            border-radius: 18px;
+            background: #fff;
+            color: var(--color-primary);
+            box-shadow: var(--box-shadow);
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .role-entry-card:hover,
+        .role-entry-card:focus-visible {
+            transform: translateY(-3px);
+            border-color: #9b3f2d;
+            opacity: 1;
+        }
+
+        .role-entry-card strong,
+        .role-entry-card span {
+            display: block;
+        }
+
+        .role-entry-card strong {
+            margin-bottom: 6px;
+            color: #8f3521;
+            font-size: 1.08rem;
+        }
+
+        .role-entry-card span {
+            font-size: .92rem;
+            line-height: 1.7;
+        }
+
+        .educator-callout {
+            max-width: 920px;
+            margin: 28px auto 0;
+            padding: 24px;
+            border-left: 6px solid #4b8f72;
+            border-radius: 14px;
+            background: #f1faf5;
+        }
+
+        .educator-callout h2 {
+            margin-bottom: 10px;
+            color: #276749;
+            font-size: 1.45rem;
+        }
+
+        .educator-callout p {
+            margin-bottom: 10px;
+        }
+
+        .educator-callout a {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #276749;
+            color: white;
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .role-entry-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-entry-card {
+                padding: 16px 18px;
+            }
+
+            .educator-callout {
+                padding: 20px 18px;
+            }
+        }
+
         .hero-subtitle {
             font-size: 1.5rem;
             margin-bottom: 30px;
@@ -1270,8 +1367,8 @@
             <div class="container">
                 <div class="hero-content">
                     <div class="hero__text-content">
-                        <h1>沖縄文芸フリマ vol.3</h1>
-                        <p class="hero-theme">いきものがつなぐ、好きとご縁。</p>
+                        <h1>「好き」でつながる、沖縄文芸フリマ</h1>
+                        <p class="hero-theme">vol.3｜いきものがつなぐ、好きとご縁。</p>
                         <p class="hero-tagline">― 好きからはじまる、やさしさの伝染 ―</p>
                         <p class="hero-status">2026年度プロジェクト｜2027年2月6日（土）11:00〜16:00</p>
                         <p class="hero-location">田場公民館｜沖縄県うるま市田場822-1</p>
@@ -1279,10 +1376,10 @@
                         <p class="hero-description">つくる・伝える・つながる。<br>会場に来ることが難しいときも、作品から始められる社会参加の場です。</p>
 
                         <div class="hero-buttons">
+                            <a href="./play/" class="cta-button">子ども・保護者の方</a>
+                            <a href="./ai-editor/" class="cta-button cta-button--outline">学校・SSW・教育相談室の方</a>
                             <a href="https://docs.google.com/forms/d/e/1FAIpQLScG2XT76TWi-W7KDTXtnIv7pBGWRBLsEghyMyVrr3tNFgmXxg/viewform" target="_blank" rel="noopener noreferrer" class="cta-button">出展を申し込む</a>
-                            <a href="#vol3" class="cta-button">第3回について知る</a>
-                            <a href="./play/" class="cta-button">🎮 5分で遊ぶ</a>
-                            <a href="./ai-editor/" class="cta-button cta-button--outline">参加方法を見る</a>
+                            <a href="#vol3" class="cta-button">開催内容を見る</a>
                         </div>
                     </div>
                         <figure class="venue-layout__figure hero__flyer" id="event-flyer">
@@ -1295,11 +1392,43 @@
             </div>
         </section>
 
-        <!-- 最近の動き -->
+        <section class="role-entry-section" aria-labelledby="role-entry-heading">
+            <div class="container">
+                <div class="role-entry-section__lead">
+                    <h2 class="section-title" id="role-entry-heading">あなたに合う入口から、どうぞ</h2>
+                    <p>作品を出すことだけが参加ではありません。見る、感想を届ける、場を支える、作品を通してつながる。できそうなところから参加できます。</p>
+                </div>
+                <div class="role-entry-grid">
+                    <a class="role-entry-card" href="./play/">
+                        <strong>子ども・保護者の方</strong>
+                        <span>自分に合う参加方法を、遊びながら探せます。</span>
+                    </a>
+                    <a class="role-entry-card" href="./ai-editor/">
+                        <strong>学校・SSW・教育相談室の方</strong>
+                        <span>子どもの「好き」や「得意」を、作品から支える案内です。</span>
+                    </a>
+                    <a class="role-entry-card" href="#application">
+                        <strong>出展したい方</strong>
+                        <span>作品を展示・販売するための条件と申込方法をご案内します。</span>
+                    </a>
+                </div>
+                <div class="educator-callout">
+                    <h2>子どもたちの学びや成長を支える皆さまへ</h2>
+                    <p>学校に通っているかどうかにかかわらず、子どもたちの「好き」や「得意」は、社会とつながる入口になります。</p>
+                    <p>植物、動物、絵、本、写真、手仕事、地域のこと。作品を通して、県内の誰かと出会い、新しい学びや体験が生まれるかもしれません。</p>
+                    <p>人前に立つことだけが参加ではありません。展示、感想、受付、準備、片付け、子ども実行委員など、本人が選べる関わり方があります。</p>
+                    <a href="./ai-editor/">学校・SSW・教育相談室向けの案内を見る</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 準備の記録（過去の検討を含む） -->
         <section style="padding:28px 0; background:var(--bg-semi-transparent); backdrop-filter:blur(5px);">
             <div class="container">
                 <div style="max-width:860px; margin:0 auto;">
-                    <div style="font-size:1.05rem; font-weight:bold; margin-bottom:10px;">🌱 最近の動き</div>
+                    <div style="font-size:1.05rem; font-weight:bold; margin-bottom:10px;">🌱 準備の記録</div>
+                    <p style="margin:0 0 12px; font-size:.88rem; line-height:1.65;">開催に向けた過去の検討や決定事項を記録しています。現在の参加条件は、下の「出展申込受付中」欄をご確認ください。</p>
+
                     <div style="display:grid; gap:10px;">
                         <div style="padding:14px 16px; border:1px solid rgba(44, 62, 80, .12); border-radius:12px; background:rgba(255,255,255,.78); box-shadow:0 2px 8px rgba(0,0,0,.04);">
                             <div style="font-size:.95rem; font-weight:bold; margin-bottom:6px;">2026.11.24｜第3回の出展申込を受付中です</div>
@@ -1625,13 +1754,6 @@
         <!-- フリマ概要 (About) - コンセプトは維持 -->
         <section class="section" id="about">
             <div class="container">
-                <a class="ai-editor-card ai-editor-card--section" href="./ai-editor/">
-                    <span class="ai-editor-card__title">沖縄文芸フリマ案内所で、自分の入口を探す</span>
-                    <span class="ai-editor-card__text">
-                        子ども、保護者、学校、高校、福祉、行政、地域、いきもの好き。
-                        名前や相談内容を入力せず、立場に合う案内を選べます。
-                    </span>
-                </a>
                 <h2 class="section-title fade-in">🌸 開催概要・開催目的</h2>
                 <div>
                     <p class="section-description text-center">
