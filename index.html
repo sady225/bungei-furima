@@ -148,6 +148,79 @@
             background: #fff7ed;
         }
 
+        .application-quick-guide {
+            display: grid;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .application-quick-card {
+            display: grid;
+            grid-template-columns: 58px minmax(0, 1fr);
+            gap: 14px;
+            align-items: center;
+            padding: 16px;
+            border: 2px solid rgba(44, 62, 80, .13);
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .application-quick-card__icon {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff0d8;
+            font-size: 1.8rem;
+        }
+
+        .application-quick-card strong,
+        .application-quick-card span {
+            display: block;
+        }
+
+        .application-quick-card strong {
+            margin-bottom: 3px;
+            color: #8f3521;
+            font-size: 1.08rem;
+        }
+
+        .application-quick-card span {
+            line-height: 1.65;
+        }
+
+        .application-form-lead {
+            margin: 24px 0 12px;
+            text-align: center;
+        }
+
+        .application-details {
+            margin-top: 22px;
+            border-top: 1px solid rgba(44, 62, 80, .14);
+        }
+
+        .application-details summary {
+            padding: 16px 4px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .application-details .application-notes {
+            margin-top: 0;
+        }
+
+        .application-help {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #f1faf5;
+        }
+
+        .application-help a {
+            font-weight: 700;
+        }
+
         a {
             color: var(--color-link);
             text-decoration: none;
@@ -1611,28 +1684,48 @@
             <div class="container">
                 <div class="application-panel">
                     <span class="application-status">出展申込受付中</span>
-                    <h2 class="section-title" id="application-heading">沖縄文芸フリマ vol.3 出展申込</h2>
+                    <h2 class="section-title" id="application-heading">作品を出すには？</h2>
                     <p class="text-center"><strong>2027年2月6日（土）11:00〜16:00</strong><br>田場公民館（沖縄県うるま市田場822-1）</p>
-                    <ul class="application-fees" aria-label="出展料金">
-                        <li><strong>子ども（18歳以下）・展示</strong><br>無料</li>
-                        <li><strong>子ども（18歳以下）・販売</strong><br>1区画 500円／2区画 1,000円</li>
-                        <li><strong>大人・展示</strong><br>1区画 1,000円</li>
-                        <li><strong>大人・販売</strong><br>1区画 1,500円／2区画 3,000円</li>
-                        <li><strong>飲食販売</strong><br>3,000円（営業許可証が必要）</li>
-                    </ul>
-                    <ul class="application-notes">
-                        <li>標準1区画は、180cmテーブルの半分です。2区画はテーブル1台分です。</li>
-                        <li>17歳以下の方は、保護者の同意が必要です。</li>
-                        <li>大人枠は子どもの出展を優先し、申込多数の場合は抽選となり、出展をお断りすることがあります。</li>
-                        <li>申込には作品のメイン画像（飲食販売は食品写真、10MBまで）が必要です。出展者紹介用の顔写真・ロゴは任意です。</li>
-                        <li>作品や作家名は、主催者が広報・記録に使用する場合があります。</li>
-                        <li>開催3日前から当日までのキャンセルは、500円のキャンセル料がかかります。</li>
-                        <li>画像のアップロードがあるため、Googleアカウントでのログインが必要です。</li>
-                    </ul>
+                    <div class="application-quick-guide" aria-label="出展料金の簡単な案内">
+                        <div class="application-quick-card">
+                            <span class="application-quick-card__icon" aria-hidden="true">🌱</span>
+                            <div><strong>18歳以下で、展示だけ</strong><span>無料です。</span></div>
+                        </div>
+                        <div class="application-quick-card">
+                            <span class="application-quick-card__icon" aria-hidden="true">🎨</span>
+                            <div><strong>18歳以下で、販売する</strong><span>1区画 500円です。</span></div>
+                        </div>
+                        <div class="application-quick-card">
+                            <span class="application-quick-card__icon" aria-hidden="true">🧑</span>
+                            <div><strong>大人が展示・販売する</strong><span>展示は1,000円、販売は1,500円です。</span></div>
+                        </div>
+                        <div class="application-quick-card">
+                            <span class="application-quick-card__icon" aria-hidden="true">🍱</span>
+                            <div><strong>飲食物を販売する</strong><span>3,000円です。営業許可証が必要です。</span></div>
+                        </div>
+                    </div>
+                    <p class="application-form-lead"><strong>申し込む人は、下のボタンからフォームを開いてください。</strong></p>
                     <div class="text-center">
                         <a href="https://docs.google.com/forms/d/e/1FAIpQLScG2XT76TWi-W7KDTXtnIv7pBGWRBLsEghyMyVrr3tNFgmXxg/viewform" target="_blank" rel="noopener noreferrer" class="cta-button">応募フォームを開く</a>
                     </div>
-                    <p class="application-consultation"><strong>本人が会場に来られない場合：</strong>代理出展・委託販売・作品預かりの条件は未確定です。フォームへ申し込む前に、作品の持参・返却や当日の管理方法をお問い合わせ窓口へご相談ください。</p>
+                    <details class="application-details">
+                        <summary>申込前に、詳しい条件を確認する</summary>
+                        <ul class="application-notes">
+                            <li>標準1区画は、180cmテーブルの半分です。2区画はテーブル1台分です。</li>
+                            <li>17歳以下の方は、保護者の同意が必要です。</li>
+                            <li>大人枠は子どもの出展を優先し、申込多数の場合は抽選となり、出展をお断りすることがあります。</li>
+                            <li>申込には作品のメイン画像（飲食販売は食品写真、10MBまで）が必要です。出展者紹介用の顔写真・ロゴは任意です。</li>
+                            <li>作品や作家名は、主催者が広報・記録に使用する場合があります。</li>
+                            <li>開催3日前から当日までのキャンセルは、500円のキャンセル料がかかります。</li>
+                            <li>画像のアップロードがあるため、Googleアカウントでのログインが必要です。</li>
+                        </ul>
+                    </details>
+                    <div class="application-help">
+                        <strong>わからないときは、申し込む前に相談できます。</strong><br>
+                        <a href="mailto:info@ryukyu-tane.com">メール：info@ryukyu-tane.com</a><br>
+                        <a href="tel:07056924173">電話：070-5692-4173（さどやま）</a>
+                        <p class="application-consultation"><strong>会場に来られない場合：</strong>代理出展・委託販売・作品預かりについては、作品の持参・返却や当日の管理方法を先にご相談ください。</p>
+                    </div>
                 </div>
             </div>
         </section>
