@@ -347,6 +347,40 @@
             animation: fadeInUp 1s ease-out;
         }
 
+        /* 2026-12-17: 情報量を保ったまま、初見の導線を簡潔にする */
+        .updates-details,
+        .archive-details {
+            margin: 0;
+            background: var(--bg-semi-transparent);
+            backdrop-filter: blur(5px);
+        }
+
+        .updates-details > summary,
+        .archive-details > summary {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 20px;
+            cursor: pointer;
+            color: var(--color-primary);
+            font-size: 1.05rem;
+            font-weight: bold;
+            list-style-position: inside;
+        }
+
+        .updates-details[open] > summary,
+        .archive-details[open] > summary {
+            border-bottom: 1px solid rgba(44, 62, 80, .12);
+        }
+
+        .archive-details {
+            padding-bottom: 24px;
+            background: var(--bg-light);
+        }
+
+        .archive-details > section {
+            border-top: 1px solid rgba(44, 62, 80, .08);
+        }
+
         /* 2026-12-17: 参加者の立場別入口 */
         .role-entry-section {
             padding: 48px 0;
@@ -1425,11 +1459,10 @@
         </section>
 
         <!-- 準備の記録（過去の検討を含む） -->
-        <section style="padding:28px 0; background:var(--bg-semi-transparent); backdrop-filter:blur(5px);">
+        <details class="updates-details">
+            <summary>🌱 準備の記録（過去の検討や決定事項）</summary>
             <div class="container">
                 <div style="max-width:860px; margin:0 auto;">
-                    <div style="font-size:1.05rem; font-weight:bold; margin-bottom:10px;">🌱 準備の記録</div>
-                    <p style="margin:0 0 12px; font-size:.88rem; line-height:1.65;">開催に向けた過去の検討や決定事項を記録しています。現在の参加条件は、下の「出展申込受付中」欄をご確認ください。</p>
 
                     <div style="display:grid; gap:10px;">
                         <div style="padding:14px 16px; border:1px solid rgba(44, 62, 80, .12); border-radius:12px; background:rgba(255,255,255,.78); box-shadow:0 2px 8px rgba(0,0,0,.04);">
@@ -1479,7 +1512,7 @@
                     </div>
                 </div>
             </section>
-        </section>
+        </details>
 
         <section class="application-section" id="application" aria-labelledby="application-heading">
             <div class="container">
@@ -1510,6 +1543,9 @@
                 </div>
             </div>
         </section>
+
+        <details class="archive-details" id="archive">
+            <summary>📚 詳しい情報・これまでの記録（必要な方はこちら）</summary>
 
         <section class="section vol3-intro" id="vol3">
             <div class="container">
@@ -1824,6 +1860,8 @@
                 </div>
             </div>
         </section>
+
+        </details>
 
     </main>
 
