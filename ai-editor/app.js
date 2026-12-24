@@ -702,3 +702,24 @@ function guideScrollBehavior() {
 
   updatePassport();
 })();
+
+/* パスポート・案内スタッフ・外部からのアンカーで折りたたみ先も開ける。 */
+(function () {
+  "use strict";
+  function revealTopic(hash) {
+    if (!hash || hash.charAt(0) !== "#") return;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (err) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var disclosure = target.closest("details.guide-detail");
+    if (disclosure) disclosure.open = true;
+  }
+  document.addEventListener("click", function (event) {
+    if (!(event.target instanceof Element)) return;
+    var link = event.target.closest('a[href^="#"]');
+    if (link) revealTopic(link.getAttribute("href"));
+  });
+  window.addEventListener("hashchange", function () { revealTopic(window.location.hash); });
+  revealTopic(window.location.hash);
+})();
