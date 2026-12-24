@@ -2,6 +2,11 @@
  * 沖縄文芸フリマ案内所 Phase 1-2
  * 固定データだけを安全なDOM APIで表示する。通信・AI・ストレージは使わない。
  */
+function guideScrollBehavior() {
+  return document.documentElement.classList.contains("guide-static") ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 (function () {
   "use strict";
 
@@ -185,6 +190,7 @@
   var dockVoiceToggle = document.getElementById("dock-voice-toggle");
   var handoffToast = document.getElementById("handoff-toast");
   var guideNext = document.getElementById("guide-next");
+  var motionToggle = document.getElementById("motion-toggle");
   var voiceEnabled = false;
   var currentVoiceKey = "";
   var currentVoiceLabel = "";
@@ -200,6 +206,19 @@
   };
 
   if (!panel || !title || !label || !summary || !points || !actions || !icon || !stageStatus || !voiceToggle || !voiceReplay || !voiceStop || !voiceStatus || !guideAudio || !dock || !dockIcon || !dockName || !dockMessage || !dockNext || !dockVoiceToggle || !handoffToast || !guideNext) return;
+
+  if (motionToggle) {
+    var systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function setStaticMotion(enabled) {
+      document.documentElement.classList.toggle("guide-static", enabled);
+      motionToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
+      motionToggle.textContent = enabled ? "動きの演出を止めています" : "動きの演出を止める";
+    }
+    setStaticMotion(systemMotion.matches);
+    motionToggle.addEventListener("click", function () {
+      setStaticMotion(!document.documentElement.classList.contains("guide-static"));
+    });
+  }
 
   function buildTextElement(tagName, className, text) {
     var element = document.createElement(tagName);
@@ -226,7 +245,7 @@
       }, 1700);
     }
     currentDockStaff = staffKey;
-    dockIcon.textContent = info.icon;
+    dockIcon.dataset.portrait = staffKey;
     dockName.textContent = info.name;
     dockMessage.textContent = message || "一緒に入口を探そう。";
     dockNext.textContent = nextText || "案内中";
@@ -235,6 +254,7 @@
   function activateStaff(staffKey, bubbleText) {
     staffCharacters.forEach(function (character) {
       var isActive = character.dataset.staffKey === staffKey;
+      character.classList.remove("is-team", "is-team-lead");
       character.classList.toggle("is-active", isActive);
       character.classList.toggle("is-muted", !isActive);
       var bubble = character.querySelector(".staff-bubble");
@@ -299,7 +319,7 @@
     label.textContent = guide.staffName;
     title.textContent = guide.title;
     summary.textContent = guide.summary;
-    icon.textContent = guide.icon;
+    icon.dataset.portrait = guide.staff;
 
     var pointNodes = guide.points.map(function (point) {
       return buildTextElement("li", "", point);
@@ -331,7 +351,7 @@
 
     guideNext.hidden = false;
     if (moveFocus) panel.focus({ preventScroll: true });
-    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    panel.scrollIntoView({ behavior: guideScrollBehavior(), block: "nearest" });
   }
 
   roleButtons.forEach(function (button) {
@@ -350,7 +370,7 @@
 
   guideNext.addEventListener("click", function () {
     var target = document.getElementById("route-quest");
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) target.scrollIntoView({ behavior: guideScrollBehavior(), block: "start" });
   });
 
   voiceReplay.addEventListener("click", function () {
@@ -618,7 +638,7 @@
       void result.offsetWidth;
       result.classList.add("celebrate");
       result.focus({ preventScroll: true });
-      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      result.scrollIntoView({ behavior: guideScrollBehavior(), block: "nearest" });
     } else {
       result.hidden = true;
     }
@@ -643,7 +663,7 @@
       var routeGuide = routeStaff[selectedRoute];
       window.dispatchEvent(new CustomEvent("bungei:passport-staff", { detail: routeGuide }));
       updatePassport();
-      if (comfortQuest) comfortQuest.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (comfortQuest) comfortQuest.scrollIntoView({ behavior: guideScrollBehavior(), block: "nearest" });
     });
   });
 
@@ -677,8 +697,29 @@
     setMoreRoles(false);
     window.dispatchEvent(new CustomEvent("bungei:passport-reset"));
     updatePassport();
-    document.getElementById("role-entrances").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("role-entrances").scrollIntoView({ behavior: guideScrollBehavior(), block: "start" });
   });
 
   updatePassport();
+})();
+
+/* パスポート・案内スタッフ・外部からのアンカーで折りたたみ先も開ける。 */
+(function () {
+  "use strict";
+  function revealTopic(hash) {
+    if (!hash || hash.charAt(0) !== "#") return;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (err) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var disclosure = target.closest("details.guide-detail");
+    if (disclosure) disclosure.open = true;
+  }
+  document.addEventListener("click", function (event) {
+    if (!(event.target instanceof Element)) return;
+    var link = event.target.closest('a[href^="#"]');
+    if (link) revealTopic(link.getAttribute("href"));
+  });
+  window.addEventListener("hashchange", function () { revealTopic(window.location.hash); });
+  revealTopic(window.location.hash);
 })();
