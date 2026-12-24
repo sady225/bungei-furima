@@ -1339,3 +1339,102 @@ html.guide-static *, html.guide-static *::before, html.guide-static *::after {
   .guide-topics, .guide-topic-section, .guide-detail, #faq, #contact { scroll-margin-top: 148px; }
 }
 @media print { .guide-topics,.guide-topic-section { display: none !important; } }
+
+/* 2026-12-25: 公式サイトと同じ山吹色・丸みのある案内ページ */
+:root {
+  --paper: #fdf6ec;
+  --paper-deep: #ffedd5;
+  --surface: #fff9f0;
+  --surface-bright: #fff;
+  --ink: #2c3e50;
+  --muted: #526577;
+  --roof: #b45309;
+  --roof-deep: #9a3412;
+  --sea: #b45309;
+  --sea-deep: #923b0d;
+  --gold: #f59e0b;
+  --line: #f4c58b;
+  --focus: #f59e0b;
+  --shadow: 0 6px 22px rgba(44,62,80,.09);
+  --radius: 20px;
+  --font-body: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --font-head: var(--font-body);
+}
+body { background: var(--paper); }
+.site-header {
+  padding: 24px 12px 34px;
+  background: linear-gradient(135deg,#facc15 0%,#fb923c 50%,#f59e0b 100%);
+  color: var(--ink); border: 0;
+}
+.site-header::after { display: none; }
+.header-inner { width: 100%; }
+.eyebrow { font-size: .78rem; letter-spacing: 0; margin-bottom: 8px; }
+h1 { line-height: 1.12; }
+.h1-main { font-size: clamp(1.55rem, 8.7vw, 3.5rem); letter-spacing: 0; white-space: nowrap; }
+.stage-section { margin-top: 24px; }
+.stage-section .section-heading { margin-bottom: 16px; }
+.stage-section .section-heading h2 { color: var(--ink); }
+.section-kicker { letter-spacing: 0; color: var(--sea); }
+.stage-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 20px; align-items: stretch;
+}
+.stage-wrap { border: 2px solid var(--line); border-radius: 20px; }
+.stage { min-height: 476px; height: 100%; }
+.stage-sign { background: #fff4dc; color: var(--ink); border-color: var(--line); }
+.stage-sign span { background: #ffefd1; }
+.stage-intro {
+  min-width: 0; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface-bright); box-shadow: var(--shadow);
+}
+.stage-intro .lead { font-size: 1.2rem; line-height: 1.5; margin: 0 0 12px; }
+.stage-intro .header-copy { margin: 0 0 12px; font-size: .95rem; }
+.stage-intro .event-brief { margin: 0; padding: 10px 12px; background: var(--paper); border-color: var(--line); }
+.stage-intro .hero-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 16px; }
+.stage-intro .hero-actions a { min-height: 48px; padding: 8px 9px; font-size: .9rem; }
+.primary-link { grid-column: 1/-1; background: #ff9f43; border-color: #c45e0b; color: var(--ink); }
+.browse-link { border-color: var(--line); background: var(--surface); color: var(--roof-deep); }
+.back-link { grid-column: 1/-1; border-color: var(--line); color: var(--ink); background: #fff; }
+.safety-banner { display: block; box-shadow: none; padding: 14px 16px; gap: 0; border: 1px solid var(--line); border-left: 4px solid var(--gold); background: #fff9f0; margin-top: 26px; }
+.safety-banner h2 { font-size: 1rem; }
+.safety-banner ul { margin: 10px 0 0; display: grid; grid-template-columns: 1fr; gap: 5px; font-size: .84rem; }
+.safety-banner .section-kicker { font-size: .82rem; }
+.staff-dock { border-color: var(--line); background: var(--surface-bright); }
+.quest-step { border-color: #efa94f; background: #fdf6eb; }
+.quest-step-locked { opacity: 1; transform: none; }
+.locked-notice { display: none; margin: 0 0 12px; padding: 9px 12px; font-size: .9rem; font-weight: 800; border: 1px solid #efa94f; border-left: 4px solid #e78922; border-radius: 10px; background: #ffedd5; color: #87350d; }
+.quest-step-locked .locked-notice { display: block; }
+.quest-choice:disabled,.comfort-choice:disabled { border: 2px dashed #e9ae62; background: #fcf8f0; opacity: 1; color: var(--ink); }
+.quest-choice:disabled::after,.comfort-choice:disabled::after { content: "🔒"; position: absolute; top: 6px; right: 9px; font-size: .7rem; }
+.contact-links a { border-color: var(--roof-deep); background: #fffdf8; color: var(--roof-deep); }
+@media(max-width:680px){
+  .site-header { padding: 14px 8px 22px; }
+  .eyebrow { font-size: .73rem; line-height: 1.5; }
+  .stage-section { margin-top: 16px; }
+  .stage-section .section-heading { margin-bottom: 10px; }
+  .stage-section .section-heading h2 { font-size: 1.35rem; }
+  .stage-section .section-heading p:not(.section-kicker) { margin-top: 4px; font-size: .88rem; line-height: 1.6; }
+  .stage-intro-grid { grid-template-columns: 1fr; gap: 12px; }
+  .stage { min-height: 400px; }
+  .stage-intro { padding: 14px 16px; }
+  .stage-intro .hero-actions { grid-template-columns: 1fr; }
+  .staff-dock { position: relative; top: auto; }
+  .role-section,.guidance-panel,#route-quest,#comfort-quest,#passport-result,#role-entrances,
+  .guide-topics,.guide-topic-section,.guide-detail,#faq,#contact { scroll-margin-top: 12px; }
+  .quest-choice-grid { grid-template-columns: 1fr; }
+  .comfort-choice-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .quest-choice,.comfort-choice { min-height: 104px; }
+}
+/* Keep labels and speech visible, as in the approved preview. */
+.counter { left: auto; right: 12px; bottom: 2%; transform: none; }
+.staff-bubble { width: max-content; max-width: min(205px, 32vw); bottom: 105px; }
+@media(max-width:680px){
+  .staff-bubble { width: max-content; max-width: 148px; bottom: 83px; left: calc(100% - 7px); }
+  .counter { right: 8px; }
+  #comfort-quest-title { text-wrap: balance; }
+}
+.guidance-panel { background: #fff9f0; border-color: var(--line); }
+@media(min-width:681px){
+  .staff-bubble { max-width: min(188px,32vw); left: calc(100% - 10px); bottom: 117px; }
+}
