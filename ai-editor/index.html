@@ -9,8 +9,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self'; worker-src 'none'; upgrade-insecure-requests">
   <title>沖縄文芸フリマ｜参加方法ナビ</title>
   <meta name="description" content="沖縄文芸フリマの参加方法と出展申込条件を確認できる参加方法ナビです。学校や授業、外出への参加が難しい人も、作品を通じて地域とつながる方法を相談できます。vol.3の出展申込受付中です。">
-  <link rel="stylesheet" href="style.css?v=20261124-2">
-  <script src="app.js?v=20261124-2" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261224-storybook">
+  <script src="app.js?v=20261224-storybook" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#role-entrances">立場別の入口へ移動</a>
@@ -61,38 +61,39 @@
           </div>
           <div class="counter" aria-hidden="true"><span>お話は、必要な分だけ。</span></div>
 
-          <div class="staff-character staff-guide" data-staff-key="guide" aria-label="総合案内担当 まどか">
-            <div class="staff-bubble" aria-hidden="true"></div>
-            <div class="staff-avatar avatar-guide" aria-hidden="true"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="body"></span><span class="accessory">📋</span></div>
+          <div class="staff-character staff-guide is-active" data-staff-key="guide" aria-label="総合案内担当 まどか">
+            <div class="staff-bubble" aria-hidden="true">入口を選ぶところから、一緒に探そう。</div>
+            <div class="staff-avatar avatar-guide" aria-hidden="true"></div>
             <p><strong>まどか</strong><span>総合案内</span></p>
           </div>
           <div class="staff-character staff-works" data-staff-key="works" aria-label="子ども・作品担当 えんぴつ">
             <div class="staff-bubble" aria-hidden="true"></div>
-            <div class="staff-avatar avatar-works" aria-hidden="true"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="body"></span><span class="accessory">🎨</span></div>
+            <div class="staff-avatar avatar-works" aria-hidden="true"></div>
             <p><strong>えんぴつ</strong><span>子ども・作品</span></p>
           </div>
           <div class="staff-character staff-care" data-staff-key="care" aria-label="学校・保護者担当 なぎ">
             <div class="staff-bubble" aria-hidden="true"></div>
-            <div class="staff-avatar avatar-care" aria-hidden="true"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="body"></span><span class="accessory">🌿</span></div>
+            <div class="staff-avatar avatar-care" aria-hidden="true"></div>
             <p><strong>なぎ</strong><span>学校・保護者</span></p>
           </div>
           <div class="staff-character staff-youth" data-staff-key="youth" aria-label="若者・伴走担当 そら">
             <div class="staff-bubble" aria-hidden="true"></div>
-            <div class="staff-avatar avatar-youth" aria-hidden="true"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="body"></span><span class="accessory">📷</span></div>
+            <div class="staff-avatar avatar-youth" aria-hidden="true"></div>
             <p><strong>そら</strong><span>若者・伴走</span></p>
           </div>
           <div class="staff-character staff-community" data-staff-key="community" aria-label="地域連携担当 ゆい">
             <div class="staff-bubble" aria-hidden="true"></div>
-            <div class="staff-avatar avatar-community" aria-hidden="true"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="body"></span><span class="accessory">🤝</span></div>
+            <div class="staff-avatar avatar-community" aria-hidden="true"></div>
             <p><strong>ゆい</strong><span>地域連携</span></p>
           </div>
           <div class="staff-character staff-nature" data-staff-key="nature" aria-label="いきもの・地域文化担当 みなも">
             <div class="staff-bubble" aria-hidden="true"></div>
-            <div class="staff-avatar avatar-nature" aria-hidden="true"><span class="hair"></span><span class="face"><i></i><i></i><b></b></span><span class="body"></span><span class="accessory">🐟</span></div>
+            <div class="staff-avatar avatar-nature" aria-hidden="true"></div>
             <p><strong>みなも</strong><span>いきもの・文化</span></p>
           </div>
         </div>
       </div>
+      <div class="stage-controls"><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">動きの演出を止める</button><span>動きがなくても同じ案内を使えます。</span></div>
       <p class="stage-status" id="stage-status" role="status" aria-live="polite">下の入口から、今の立場に近いものを選んでください。</p>
       <div class="voice-demo" aria-labelledby="voice-demo-title">
         <div class="voice-demo-copy">
@@ -111,7 +112,7 @@
     </section>
 
     <div class="staff-dock" id="staff-dock">
-      <div class="staff-dock-avatar" id="dock-staff-icon" aria-hidden="true">📋</div>
+      <div class="staff-dock-avatar" id="dock-staff-icon" data-portrait="guide" aria-hidden="true"></div>
       <div class="staff-dock-copy" aria-live="polite" aria-atomic="true">
         <small>いまの案内スタッフ</small>
         <strong id="dock-staff-name">まどか</strong>
@@ -165,7 +166,7 @@
       </div>
 
       <article class="guidance-panel" id="guidance-panel" aria-labelledby="guidance-title" tabindex="-1">
-        <div class="guidance-staff" aria-hidden="true"><span id="guidance-icon">☕</span></div>
+        <div class="guidance-staff" aria-hidden="true"><span id="guidance-icon" data-portrait="guide"></span></div>
         <div>
           <p class="guidance-label" id="guidance-label">総合案内</p>
           <h3 id="guidance-title">入口を選ぶと、ここに案内が表示されます</h3>

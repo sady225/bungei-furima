@@ -1167,3 +1167,106 @@ main { padding-bottom: 42px; }
   }
   .passport-result-actions { display: none !important; }
 }
+
+/* 2026-12-24 Storybook案内所：描画素材を統一し、選択した人が手前の受付へ。 */
+.stage { isolation: isolate; }
+.stage::after { background: linear-gradient(180deg, transparent, rgba(52,40,30,.08)); }
+.counter {
+  left: 50%; right: auto; bottom: 2%; height: auto;
+  width: auto; transform: translateX(-50%); border: 0; border-radius: 10px;
+  background: transparent; box-shadow: none; z-index: 3;
+}
+.counter span {
+  position: static; display: block; transform: none; max-width: none;
+  padding: 4px 12px; background: #f8e8c8; color: #553624;
+  box-shadow: 0 2px 5px #38271f45;
+}
+.staff-character {
+  width: 104px; transform: translate(-50%, -50%);
+  transition: left .52s cubic-bezier(.2,.7,.3,1), top .52s cubic-bezier(.2,.7,.3,1), filter .3s ease;
+}
+.staff-guide { left: 46%; top: 37%; }
+.staff-works { left: 20%; top: 71%; }
+.staff-care { left: 29%; top: 38%; }
+.staff-youth { left: 67%; top: 35%; }
+.staff-community { left: 79%; top: 71%; }
+.staff-nature { left: 89%; top: 34%; }
+.staff-avatar {
+  width: 83px; height: 118px; transform: none;
+  background: var(--portrait) center bottom / contain no-repeat;
+  filter: drop-shadow(0 5px 2px #38271f58);
+  transition: width .5s ease, height .5s ease;
+}
+.avatar-guide, [data-portrait="guide"] { --portrait: url("assets/staff-guide.webp"); }
+.avatar-works, [data-portrait="works"] { --portrait: url("assets/staff-works.webp"); }
+.avatar-care, [data-portrait="care"] { --portrait: url("assets/staff-care.webp"); }
+.avatar-youth, [data-portrait="youth"] { --portrait: url("assets/staff-youth.webp"); }
+.avatar-community, [data-portrait="community"] { --portrait: url("assets/staff-community.webp"); }
+.avatar-nature, [data-portrait="nature"] { --portrait: url("assets/staff-nature.webp"); }
+.staff-character p { margin: 2px 0 0; }
+.staff-character.is-active, .staff-character.is-team-lead {
+  left: 43%; top: 76%; z-index: 10;
+  transform: translate(-50%, -50%); filter: none;
+}
+.staff-character.is-active .staff-avatar, .staff-character.is-team-lead .staff-avatar {
+  width: 105px; height: 148px; animation: none;
+}
+.staff-character.is-team { transform: translate(-50%, -50%); }
+.staff-character.is-team .staff-avatar { animation: none; }
+.staff-character.is-muted { filter: saturate(.82) brightness(.91); }
+.staff-bubble {
+  left: calc(100% - 2px); bottom: 66px; max-width: clamp(150px,26vw,235px);
+  padding: 10px 12px; border-color: #795332; border-radius: 15px;
+  box-shadow: 0 3px 9px #38271f38; font-size: .85rem; white-space: normal;
+  transform: translateX(-4px); transform-origin: left center;
+}
+.staff-character.is-active .staff-bubble, .staff-character.is-team-lead .staff-bubble {
+  transform: translateX(0);
+}
+.staff-bubble::before {
+  content: ""; position: absolute; width: 11px; height: 11px;
+  left: -7px; bottom: 14px; border-left: 2px solid #795332; border-bottom: 2px solid #795332;
+  background: #fffdf8; transform: rotate(45deg);
+}
+.stage-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+.motion-toggle { min-height: 44px; padding: 7px 12px; border: 1px solid var(--sea); border-radius: 8px; background: #fffdf8; color: var(--sea-deep); font: inherit; font-weight: 800; cursor: pointer; }
+.motion-toggle[aria-pressed="true"] { background: #fff1bd; }
+.staff-dock-avatar, #guidance-icon {
+  display: block; background: var(--portrait) center 3% / auto 225% no-repeat, #f4e7c9;
+  width: 56px; height: 60px; border-radius: 12px; border: 1px solid #b19468;
+}
+#guidance-icon { width: 100%; height: 100%; }
+.guidance-staff { overflow: hidden; border-radius: 12px; }
+.staff-dock-copy span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; font-size: .86rem; }
+.staff-dock.is-handoff .staff-dock-avatar { transform: none; animation: portrait-arrive .42s ease-out both; }
+@keyframes portrait-arrive { from { opacity: .55; transform: translateX(-7px); } to { opacity: 1; transform: none; } }
+.role-section, .guidance-panel, #route-quest, #comfort-quest, #passport-result, #role-entrances { scroll-margin-top: 122px; }
+@media (max-width: 680px) {
+  .stage { min-height: 400px; }
+  .staff-avatar { width: 50px; height: 78px; }
+  .staff-character { width: 60px; }
+  .staff-guide { left: 43%; top: 36%; }
+  .staff-works { left: 12%; top: 70%; }
+  .staff-care { left: 21%; top: 37%; }
+  .staff-youth { left: 64%; top: 32%; }
+  .staff-community { left: 86%; top: 70%; }
+  .staff-nature { left: 86%; top: 32%; }
+  .staff-character.is-active, .staff-character.is-team-lead { left: 35%; top: 77%; }
+  .staff-character.is-active .staff-avatar, .staff-character.is-team-lead .staff-avatar { width: 76px; height: 110px; }
+  .staff-bubble { max-width: min(44vw,190px); font-size: .74rem; bottom: 45px; left: calc(100% + 3px); padding: 7px 9px; }
+  .staff-dock { grid-template-columns: 52px minmax(0,1fr) auto; top: max(4px, env(safe-area-inset-top)); gap: 6px; padding: 8px; }
+  .staff-dock-avatar { width: 52px; height: 57px; }
+  .staff-dock-copy span { font-size: .82rem; }
+  .staff-dock-copy small { font-size: .62rem; }
+  .staff-dock-voice { min-height: 44px; padding: 4px 7px; }
+  .staff-dock-next { padding: 3px 8px; }
+  .role-section, .guidance-panel, #route-quest, #comfort-quest, #passport-result, #role-entrances { scroll-margin-top: 142px; }
+}
+@media (max-width: 350px) {
+  .staff-character.is-active, .staff-character.is-team-lead { left: 31%; }
+  .staff-bubble { max-width: 47vw; }
+}
+html.guide-static { scroll-behavior: auto; }
+html.guide-static *, html.guide-static *::before, html.guide-static *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+}

@@ -14,6 +14,7 @@ cp ./index.html ./CNAME ./_site/
 cp ./ai-editor/index.html ./ai-editor/style.css ./ai-editor/app.js ./_site/ai-editor/
 cp ./play/index.html ./play/style.css ./play/app.js ./_site/play/
 cp ./ai-editor/assets/office-background.png ./_site/ai-editor/assets/
+cp ./ai-editor/assets/staff-{guide,works,care,youth,community,nature}.webp ./_site/ai-editor/assets/
 cp \
   ./ai-editor/assets/audio/child.mp3 \
   ./ai-editor/assets/audio/parent.mp3 \
@@ -39,6 +40,12 @@ while IFS= read -r file; do
     ./_site/ai-editor/index.html|./_site/ai-editor/style.css|./_site/ai-editor/app.js|\
     ./_site/play/index.html|./_site/play/style.css|./_site/play/app.js|\
     ./_site/ai-editor/assets/office-background.png|\
+    ./_site/ai-editor/assets/staff-guide.webp|\
+    ./_site/ai-editor/assets/staff-works.webp|\
+    ./_site/ai-editor/assets/staff-care.webp|\
+    ./_site/ai-editor/assets/staff-youth.webp|\
+    ./_site/ai-editor/assets/staff-community.webp|\
+    ./_site/ai-editor/assets/staff-nature.webp|\
     ./_site/ai-editor/assets/audio/child.mp3|\
     ./_site/ai-editor/assets/audio/parent.mp3|\
     ./_site/ai-editor/assets/audio/school.mp3|\
@@ -75,6 +82,12 @@ required=(
   ./_site/play/style.css
   ./_site/play/app.js
   ./_site/ai-editor/assets/office-background.png
+  ./_site/ai-editor/assets/staff-guide.webp
+  ./_site/ai-editor/assets/staff-works.webp
+  ./_site/ai-editor/assets/staff-care.webp
+  ./_site/ai-editor/assets/staff-youth.webp
+  ./_site/ai-editor/assets/staff-community.webp
+  ./_site/ai-editor/assets/staff-nature.webp
   ./_site/ai-editor/assets/audio/child.mp3
   ./_site/ai-editor/assets/audio/parent.mp3
   ./_site/ai-editor/assets/audio/school.mp3
