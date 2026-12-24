@@ -32,12 +32,12 @@ function guideScrollBehavior() {
       staff: "care",
       staffName: "学校・保護者担当 なぎ",
       icon: "🌿",
-      title: "学校復帰や継続参加を、目的にはしていません",
-      summary: "本人が選べる小さな社会参加と、家庭や学校以外で安心して顔を合わせられる大人との接点をつくります。",
+      title: "本人の好きなことと、参加したい気持ちを大切にします",
+      summary: "作品や好きなことを通して、地域の人たちと安心して交流できる機会をつくります。",
       bubble: "無理に勧めず、本人のペースを守ります。",
       points: [
         "参加しない、見学だけ、短時間だけという選択も尊重します。",
-        "家庭事情や学校内の記録を、案内のために収集しません。",
+        "詳しい事情や個人情報を、案内のために収集しません。",
         "個別相談が必要な場合は、AIではなく人間の担当者へつなぎます。"
       ],
       actions: [
@@ -50,10 +50,10 @@ function guideScrollBehavior() {
       staffName: "学校・保護者担当 なぎ",
       icon: "🏫",
       title: "募集ではなく、本人が選べる選択肢としてご紹介ください",
-      summary: "先生・SSW・教育相談室の方が同行する見学も想定し、学校外の社会との接点を丁寧につくります。",
+      summary: "先生・SSW・教育相談室の方が同行する見学も想定し、地域の人や作品と出会う機会を大切にします。",
       bubble: "参加人数だけでなく、関係の変化を見ます。",
       points: [
-        "学校復帰を成果指標にはしません。",
+        "本人が自分で選んだ参加のしかたを大切にします。",
         "見学のみ、短時間、作品を通じた参加など複数の入口を示します。来場しない場合の条件は個別に確認します。",
         "正式な学校連携や安全調整は、人間の担当者が対応します。"
       ],
@@ -88,7 +88,7 @@ function guideScrollBehavior() {
       bubble: "支えるだけでなく、役割を持てる場へ。",
       points: [
         "防災や助成情報も、参加を支える仕組みとして扱います。",
-        "本人を診断・評価せず、できることや関心から役割を探します。",
+        "一人ひとりの関心や得意なことから、無理なく関われる役割を探します。",
         "個別ケースの相談は公開画面に入力せず、人間同士で扱います。"
       ],
       actions: [
@@ -100,12 +100,12 @@ function guideScrollBehavior() {
       staff: "community",
       staffName: "地域連携担当 ゆい",
       icon: "🧭",
-      title: "学校外の小さな社会参加を、既存施策へつなぎます",
+      title: "地域での交流や参加の機会を、既存施策へつなぎます",
       summary: "作品や好き・得意を媒介にした場として、情報提供から始め、関係部署や施策との接続を段階的に相談します。",
       bubble: "最初から共催を求めず、接続から始めます。",
       points: [
         "情報提供、関係部署への橋渡し、既存施策、助成、成果共有の順で相談します。",
-        "成果は参加人数だけでなく、学校外の接点や再会も見ます。",
+        "成果は参加人数だけでなく、地域での出会いや再会も大切にします。",
         "共催・後援・契約・法的判断は、人間の担当者間で行います。"
       ],
       actions: [
@@ -156,7 +156,7 @@ function guideScrollBehavior() {
       bubble: "分からないまま来ても、大丈夫です。",
       points: [
         "参加しないという選択も尊重します。",
-        "名前、学校、住所、診断名などは尋ねません。",
+        "氏名・住所などの個人情報を入力する必要はありません。",
         "正式な申込みや個別相談だけ、人間の担当者へつなぎます。"
       ],
       actions: [
@@ -620,7 +620,7 @@ function guideScrollBehavior() {
       resultRole.textContent = "入口：" + roleLabels[selectedRole];
       resultRoute.textContent = "参加：" + routeLabels[selectedRoute];
       resultComfort.textContent = "安心：" + comfortLabels[selectedComfort];
-      resultCopy.textContent = "これは診断ではありません。今日は「" + routeLabels[selectedRoute] + "」が気になっただけでも十分です。見るだけ、途中まで、別の参加へ変えることもできます。";
+      resultCopy.textContent = "今日は「" + routeLabels[selectedRoute] + "」が気になっただけでも十分です。見るだけ、途中まで、別の参加へ変えることもできます。";
       var team = buildTeam();
       renderTips();
       renderTeamChips(team);
