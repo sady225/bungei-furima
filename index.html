@@ -1526,6 +1526,12 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* 2026-12-30 当日案内：ページ内リンクで飛んだとき、見出しが上の固定ヘッダーに隠れないようにする */
+        #event-day-guide { scroll-margin-top: 150px; }
+        @media (max-width: 768px) {
+            #event-day-guide { scroll-margin-top: 200px; }
+        }
     </style>
 </head>
 
